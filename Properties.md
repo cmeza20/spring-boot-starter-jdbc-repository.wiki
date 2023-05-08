@@ -1,5 +1,3 @@
-### Properties
-
 ```yml
 spring:
   jdbc:
