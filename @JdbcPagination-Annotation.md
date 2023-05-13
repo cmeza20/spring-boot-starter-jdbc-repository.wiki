@@ -26,3 +26,10 @@ public interface UserRepository {
 |--------------------------------------------------|-------------------------------------------------------------------------------------|
 | JdbcPageRequest.ofPage(int page, int size)       | Set current page and number of results, example JdbcPageRequest.ofPage(1, 10)       |
 | JdbcPageRequest.ofBounds(long offset, int limit) | Set query bounds, offset and total bound, example JdbcPageRequest.ofBounds(10, 100) |
+
+#### Supported databases
+- PostgresSQL
+- SQLServer
+- Oracle
+- MySQL
+- Informix
