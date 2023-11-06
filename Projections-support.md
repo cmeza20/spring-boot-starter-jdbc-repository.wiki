@@ -5,6 +5,7 @@ public interface MinimalUser {
     String getUserName(); 
 }
 
+//With custom implementation
 public class MinimalUserImpl implements MinimalUser {
     private Integer userId; 
     private String userName;
@@ -15,6 +16,7 @@ public class MinimalUserImpl implements MinimalUser {
 
 #### Component definition
 ```java
+//Only with custom implementation
 @Component
 public class MinimalUserProjectionSupport implements JdbcProjectionSupport<MinimalUser, MinimalUserImpl> {
     @Override
