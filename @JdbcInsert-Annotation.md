@@ -22,6 +22,9 @@ public interface UserRepository {
   @JdbcInsert(table = "user", columns = {"name", "lastname"}, generatedKeyColumns = "id")
   KeyHolder userInsert5(User user);
   
+  //Insert with NamingStrategy
+  @JdbcInsert(table = "user", columns = {"userName", "lastName"}, generatedKeyColumns = "userId", columnsNamingStrategy = CamelToSnakeCaseNamingStrategy.class)
+  KeyHolder userInsert6(User user);
 }
 ```
 
@@ -37,3 +40,12 @@ public interface UserRepository {
 | accessTableColumnMetaData      | Boolean  | NOT      | TRUE          | Specify whether the parameter meta-data for the call should be used. The default is true   |
 | overrideIncludeSynonymsDefault | Boolean  | NOT      | FALSE         | Specify whether the default for including synonyms should be changed. The default is false |
 | loggeable                      | Boolean  | NOT      | FALSE         | Print information about the method and its result to the console, at the method level      |
+| columnsNamingStrategy| NamingStrategy.class| NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration         |
+
+###### _columnsNamingStrategy definition_ ######
+
+| CLASS      | TYPE     |  DESCRIPTION  |
+| -----------|----------|---------------|
+| NoOpNamingStrategy | NamingStrategy | Without operation |
+| CamelToSnakeCaseNamingStrategy| NamingStrategy | Convert from camelCase to Snake_case |
+| SnakeToCamelCaseNamingStrategy| NamingStrategy | Convert from Snake_case to camelCase |
