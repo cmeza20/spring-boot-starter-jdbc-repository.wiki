@@ -14,6 +14,8 @@ public interface UserRepository {
   @JdbcUpdate(value = "truncate user")
   void usersTruncate();
   
+  @JdbcUpdate(value = "insert into user(name, age) values (:name, :age)", keyColumnNames = {"userId", "depId"}, columnsNamingStrategy = CamelToSnakeCaseNamingStrategy.class)
+  KeyHolder insertUserWithSnakeCase(String name, int age);
 }
 ```
 
@@ -24,3 +26,12 @@ public interface UserRepository {
 | value          | String   | YES      |               | Native query                                                                                  |
 | keyColumnNames | String[] | NOT      | []            | Name of the IDs that will return their value, it is used when the return value is a KeyHolder |
 | loggeable      | Boolean  | NOT      | FALSE         | Print information about the method and its result to the console, at the method level         |
+| columnsNamingStrategy| NamingStrategy.class| NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration         |
+
+###### _columnsNamingStrategy definition_ ######
+
+| CLASS      | TYPE     |  DESCRIPTION  |
+| -----------|----------|---------------|
+| NoOpNamingStrategy | NamingStrategy | Without operation |
+| CamelToSnakeCaseNamingStrategy| NamingStrategy | Convert from camelCase to Snake_case |
+| SnakeToCamelCaseNamingStrategy| NamingStrategy | Convert from Snake_case to camelCase |
