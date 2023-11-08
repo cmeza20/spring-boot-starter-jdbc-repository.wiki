@@ -14,6 +14,7 @@ public interface UserRepository {
   @JdbcUpdate(value = "truncate user")
   void usersTruncate();
   
+  //Insert with NamingStrategy
   @JdbcUpdate(value = "insert into user(name, age) values (:name, :age)", keyColumnNames = {"userId", "depId"}, columnsNamingStrategy = CamelToSnakeCaseNamingStrategy.class)
   KeyHolder insertUserWithSnakeCase(String name, int age);
 }
