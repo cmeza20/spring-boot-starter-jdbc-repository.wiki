@@ -16,6 +16,12 @@ public interface UserRepository {
 
   @JdbcFunction(name = "fn_users_uuid", outParameters = @OutParameter(value="result", type = Types.VARCHAR))
   String userUUID();
+
+  @JdbcFunction(name = "fn_users_bin_process_naming", outParameters = {
+          @OutParameter(value="processOne", type = Types.VARCHAR), 
+          @OutParameter(value="processTwo", type = Types.VARCHAR)
+  }, parametersNamingStrategy = CamelToSnakeCaseNamingStrategy.class)
+  Map<String, Object> userBinProcessNaming();
 }
 ```
 
@@ -35,3 +41,12 @@ public interface UserRepository {
 | mapper                      | Class<? extends JdbcRowMapper> | NOT      | JdbcRowMapper.class | Class that extends Jdbc RowMapper, the class can be a bean, otherwise it will be created by its default constructor |
 | accessCallParameterMetaData | Boolean                        | NOT      | FALSE               | Specify whether the parameter meta-data for the call should be used. The default is true.                           |
 | loggeable                   | Boolean                        | NOT      | FALSE               | Print information about the method and its result to the console, at the method level                               |
+| parametersNamingStrategy| NamingStrategy.class| NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration         |
+
+###### _parametersNamingStrategy definition_ ######
+
+| CLASS      | TYPE     |  DESCRIPTION  |
+| -----------|----------|---------------|
+| NoOpNamingStrategy | NamingStrategy | Without operation |
+| CamelToSnakeCaseNamingStrategy| NamingStrategy | Convert from camelCase to Snake_case |
+| SnakeToCamelCaseNamingStrategy| NamingStrategy | Convert from Snake_case to camelCase |
