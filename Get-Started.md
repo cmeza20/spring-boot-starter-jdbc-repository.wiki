@@ -1,7 +1,6 @@
 ## Dependencies ##
 
 * **Java >= 8**
-* **spring-boot-starter-parent < 3.0.0**
 
 ## Maven Integration ##
 
@@ -10,27 +9,32 @@
 <dependency>
     <groupId>com.cmeza</groupId>
     <artifactId>spring-boot-starter-jdbc-repository</artifactId>
-    <version>1.0.5</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
-## Manual Configuration ##
-#### Not required if AutoConfiguration is used ####
+## Minimal dependencies ##
+- @EnableJdbcRepositories annotation and DataSource bean
 
 ```java
-@Configuration
-public class AppConfig {
-    
-  @Bean
-  public NamedParameterJdbcTemplate namedParameterJdbcTemplate(DataSource dataSource) {
-    return new NamedParameterJdbcTemplate(dataSource);
-  }
+@EnableJdbcRepositories
+@SpringBootApplication
+public class SpringBootStarterJdbcRepositoryTestApplication {
 
-  @Primary
-  @Bean("jdbcRepositoryTemplate")
-  public JdbcRepositoryTemplate jdbcRepositoryTemplate(DataSource dataSource) {
-    return new JdbcRepositoryTemplate(dataSource);
-  }
-  
+    public static void main(String[] args) {
+        SpringApplication.run(SpringBootStarterJdbcRepositoryTestApplication.class, args);
+    }
+
+    @Bean
+    @ConfigurationProperties("spring.datasource")
+    public DataSourceProperties dataSourceProperties() {
+        return new DataSourceProperties();
+    }
+
+    @Bean
+    public DataSource datasource(DataSourceProperties dataSourceProperties) {
+        return dataSourceProperties.initializeDataSourceBuilder().build();
+    }
+
 }
 ```
