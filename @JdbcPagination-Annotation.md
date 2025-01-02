@@ -11,8 +11,7 @@ public interface EmployeePaginationRepository {
 
     @JdbcPagination(table = "employee", where = "t.id between :from and :to", alias = "t")
     JdbcPage<Employee> paginationEmployeesWithConditionAndPageRequest(Integer from, Integer to, JdbcPageRequest pageRequest);
-
-    @Override
+  
     @JdbcMapping(from = "max", to = "max_c", type = Types.INTEGER)
     @JdbcCountQuery(table = "employee", columns = "(:max_c - 50)", where = "id = 1")
     @JdbcPagination(table = "employee", where = "id <= :max_c")
