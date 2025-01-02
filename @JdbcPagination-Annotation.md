@@ -1,25 +1,40 @@
 ```java
 @JdbcRepository
-public interface UserRepository {
+public interface EmployeePaginationRepository {
+    //Pagination
+    //------------------------------------------------------
+    @JdbcPagination(table = "employee")
+    JdbcPage<Employee> paginationEmployeesWithoutParameter();
 
-  //Count query is automatically generated
-  @JdbcPagination(value = "select * from user")
-  JdbcPage<User> getAll(JdbcPageRequest pageRequest);
+    @JdbcPagination(table = "employee", where = "id = :id")
+    JdbcPage<Employee> paginationEmployeesWithCondition(Integer id);
 
-  //Count query is set in annotation
-  @JdbcPagination(value = "select * from user", countQuery = "select count(1) from user")
-  JdbcPage<User> getAll2(JdbcPageRequest pageRequest);
+    @JdbcPagination(table = "employee", where = "t.id between :from and :to", alias = "t")
+    JdbcPage<Employee> paginationEmployeesWithConditionAndPageRequest(Integer from, Integer to, JdbcPageRequest pageRequest);
+
+    @Override
+    @JdbcMapping(from = "max", to = "max_c", type = Types.INTEGER)
+    @JdbcCountQuery(table = "employee", columns = "(:max_c - 50)", where = "id = 1")
+    @JdbcPagination(table = "employee", where = "id <= :max_c")
+    JdbcPage<EmployeeProjection> paginationEmployeeProyectionWithConditionAndPageRequestAndCountQuery(@JdbcParam("max") Integer max, JdbcPageRequest pageRequest);
 }
 ```
 
 ###### _It only supports return value of type: JdbcPage_ ######
 
-| ATTRIBUTE  | TYPE                           | REQUIRED | DEFAULT VALUE       | DESCRIPTION                                                                                                         |
-|------------|--------------------------------|----------|---------------------|---------------------------------------------------------------------------------------------------------------------|
-| value      | String                         | YES      |                     | Native query                                                                                                        |
-| countQuery | String                         | NOT      | ""                  | By default it generates a count query from the original query, otherwise a custom value can be set                  |
-| mapper     | Class<? extends JdbcRowMapper> | NOT      | JdbcRowMapper.class | Class that extends Jdbc RowMapper, the class can be a bean, otherwise it will be created by its default constructor |
-| loggeable  | Boolean                        | NOT      | FALSE               | Print information about the method and its result to the console, at the method level                               |
+| ATTRIBUTE             | TYPE                           | REQUIRED | DEFAULT VALUE            | DESCRIPTION                                                                                                         |
+|-----------------------|--------------------------------|----------|--------------------------|---------------------------------------------------------------------------------------------------------------------|
+| catalog               | String                         | NOT      | ""                       | Catalog where the table is located                                                                                  |                                                       |
+| schema                | String                         | NOT      | ""                       | Schema where the table is located                                                                                   |                                                      
+| columns               | String[]                       | NOT      | ["*"]                    | Query columns                                                                                                       |                                                 
+| table                 | String                         | YES      |                          | Table name                                                                                                          |
+| alias                 | String                         | NOT      | "t"                      | Alias table                                                                                                         |
+| where                 | String                         | NOT      | ""                       | Condition of query                                                                                                  |
+| orderBy               | String[]                       | NOT      | []                       | Query ordering                                                                                                      |
+| groupBy               | String[]                       | NOT      | []                       | Query grouping                                                                                                      |                                                                                                    
+| mapper                | Class<? extends JdbcRowMapper> | NOT      | JdbcRowMapper.class      | Class that extends Jdbc RowMapper, the class can be a bean, otherwise it will be created by its default constructor |
+| loggeable             | Boolean                        | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level                               |
+| columnsNamingStrategy | NamingStrategy.class           | NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration                                     |
 
 #### Parameter type: JdbcPageRequest is optional ####
 | STATIC METHOD                                    | DESCRIPTION                                                                         |
