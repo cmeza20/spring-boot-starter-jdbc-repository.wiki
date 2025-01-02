@@ -6,15 +6,45 @@ Example: We define the beans of JdbcRepositoryTemplate, one for MySql and anothe
 @Configuration
 public class AppConfig {
     
-    @Bean("sqlServerRepositoryTemplate")
-    public JdbcRepositoryTemplate sqlServerRepositoryTemplate(@Qualifier("sqlServerDatasource") DataSource dataSource) {
-        return new JdbcRepositoryTemplate(dataSource);
+    //MySql properties
+    @Bean
+    @ConfigurationProperties("spring.datasource.mysql")
+    public DataSourceProperties mysqlDataSourceProperties() {
+        return new DataSourceProperties();
     }
 
-    @Bean("mysqlRepositoryTemplate")
-    public JdbcRepositoryTemplate mysqlRepositoryTemplate(@Qualifier("mysqlDatasource") DataSource dataSource) {
-        return new JdbcRepositoryTemplate(dataSource);
+    //SqlServer properties
+    @Bean
+    @ConfigurationProperties("spring.datasource.sqlserver")
+    public DataSourceProperties sqlserverDataSourceProperties() {
+        return new DataSourceProperties();
     }
+
+    //MySql datasource
+    @Bean
+    public DataSource mysqlDataSource() {
+        return mysqlDataSourceProperties().initializeDataSourceBuilder().build();
+    }
+
+    //SqlServer datasource
+    @Bean
+    public DataSource sqlserverDataSource() {
+        return sqlserverDataSourceProperties().initializeDataSourceBuilder().build();
+    }
+
+    //MySql JdbcRepositoryTemplate
+    @Bean("mysqlRepositoryTemplate")
+    public JdbcRepositoryTemplate mysqlRepositoryTemplate() {
+        return new JdbcRepositoryTemplate(mysqlDataSource());
+    }
+
+    //SqlServer JdbcRepositoryTemplate
+    @Bean("sqlserverRepositoryTemplate")
+    public JdbcRepositoryTemplate sqlserverRepositoryTemplate() {
+        return new JdbcRepositoryTemplate(sqlserverDataSource());
+    }
+    
+    
 }
 ```
 
