@@ -1,15 +1,20 @@
 #### Component definition
 ```java
 @Component
-public class UserRowMapper extends JdbcRowMapper<User> {
+public class EmployeeRowMapper extends JdbcRowMapper<Employee> {
     
-    public UserRowMapper() {
-        super(User.class);
+    protected EmployeeAndSalaryRowMapper() {
+        super(Employee.class);
     }
 
+    //Optional
     @Override
-    public User mapRow(ResultSet rs, int rowNumber) throws SQLException {
-        //Add, modify, or replace values
+    protected void mapClass(ResultSet rs, Employee entity, int rowNumber) throws SQLException {
+    }
+
+    //Optional
+    @Override
+    public Employee mapRow(ResultSet rs, int rowNumber) throws SQLException {
         return super.mapRow(rs, rowNumber);
     }
 }
@@ -18,9 +23,9 @@ public class UserRowMapper extends JdbcRowMapper<User> {
 #### Use
 ```java
 @JdbcRepository
-public interface UserRepository {
+public interface EmployeeRepository {
 
-    @JdbcQuery(value = "select * from user", mapper = UserRowMapper.class)
-    List<User> getAll();
+    @JdbcQuery(value = "select * from sch_test.employee", mapper = EmployeeRowMapper.class)
+    List<Employee> getAll();
 }
 ```
