@@ -47,7 +47,7 @@ public interface EmployeeFunctionRepository {
 | rowMapperParameterName      | String                         | NOT      | result                   | Name of the resultset, only if necessary                                                                            |
 | mapper                      | Class<? extends JdbcRowMapper> | NOT      | JdbcRowMapper.class      | Class that extends Jdbc RowMapper, the class can be a bean, otherwise it will be created by its default constructor |
 | accessCallParameterMetaData | Boolean                        | NOT      | FALSE                    | Specify whether the parameter meta-data for the call should be used. The default is true.                           |
-| loggeable                   | Boolean                        | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level                               |
+| loggable                   | Boolean                        | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level                               |
 | parametersNamingStrategy    | NamingStrategy.class           | NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration                                     |
 
 ###### _parametersNamingStrategy definition_ ######
