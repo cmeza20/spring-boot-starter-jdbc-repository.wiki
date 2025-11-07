@@ -19,7 +19,7 @@ public interface DepartmentCallRepository {
 | schema                   | String               | NOT      | ""                       | Schema where the routine is located                                                   |
 | parameters               | String[]             | NOT      | []                       | Routine parameters                                                                    |
 | type                     | CallType             | NOT      | CallType.CALL            | call type: CALL or EXEC                                                               |
-| loggeable                | Boolean              | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level |
+| loggable                | Boolean              | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level |
 | parametersNamingStrategy | NamingStrategy.class | NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration       |
 
 ###### _parametersNamingStrategy definition_ ######
