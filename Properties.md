@@ -3,7 +3,7 @@ spring:
   jdbc:
     repository:
       sql-folder: classpath:/jdbc/**
-      loggeable: true
+      loggable: true
       only-declared-methods: false
       only-method-declared-annotations: false
       only-parameter-declared-annotations: false
