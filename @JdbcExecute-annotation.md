@@ -28,4 +28,4 @@ public interface ExecuteRepository {
 | ATTRIBUTE | TYPE    | REQUIRED | DEFAULT VALUE | DESCRIPTION                                                                           |
 |-----------|---------|----------|---------------|---------------------------------------------------------------------------------------|
 | value     | String  | YES      |               | Native plsql                                                                          |
-| loggeable | Boolean | NOT      | FALSE         | Print information about the method and its result to the console, at the method level |
+| loggable | Boolean | NOT      | FALSE         | Print information about the method and its result to the console, at the method level |
