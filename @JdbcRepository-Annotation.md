@@ -11,3 +11,4 @@ public interface UserRepository {
 | catalog                    | String  | NOT      | ""                     | Sets the catalog to the repository level                         |
 | schema                     | String  | NOT      | ""                     | Sets the schema to the repository level                          |
 | repositoryTemplateBeanName | String  | NOT      | jdbcRepositoryTemplate | Bean name JdbcRepositoryTemplate                                 |
+| dslName | String | NOT | "" | DSL name that replaces the class name |
