@@ -2,6 +2,7 @@
 * [Home](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki)
 * [Get Started](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/Get-Started)
 * [Properties](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/Properties)
+* [DSL](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/DSL)
 * [@JdbcRepository annotation](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/@JdbcRepository-annotation)
 
 ***
