@@ -81,7 +81,7 @@ public interface JdbcRepositoryOperations {
 | withRowMapper(RowMapper<?> rowMapper)                                    | Add a Rowmapper                                                                 |
 | withRowMapper(Class<? extends RowMapper<?>> rowMapperClass)              | Add a Rowmapper class                                                           |
 | withKey(String key)                                                      | Repository Name Identification                                                  |
-| loggeable(boolean loggeable)                                             | Displays information about the query/execution in the console                   |
+| loggable(boolean loggable)                                             | Displays information about the query/execution in the console                   |
 | withMapping(String to, int sqlType)                                      | Add mapping parameter to and type                                               |
 | withMapping(String to, String from)                                      | Add mapping parameter to and from                                               |
 | withMapping(String to, String from, int sqlType)                         | Add mapping parameter to, from and type                                         |
