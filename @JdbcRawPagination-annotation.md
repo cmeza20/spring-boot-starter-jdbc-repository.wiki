@@ -23,7 +23,7 @@ public interface EmployeeRawPaginationRepository {
 |-----------|--------------------------------|----------|---------------------|---------------------------------------------------------------------------------------------------------------------|
 | value     | String                         | YES      |                     | Native Sql query                                                                                                    |                                                       
 | mapper    | Class<? extends JdbcRowMapper> | NOT      | JdbcRowMapper.class | Class that extends Jdbc RowMapper, the class can be a bean, otherwise it will be created by its default constructor |
-| loggeable | Boolean                        | NOT      | FALSE               | Print information about the method and its result to the console, at the method level                               |
+| loggable | Boolean                        | NOT      | FALSE               | Print information about the method and its result to the console, at the method level                               |
 
 #### Parameter type: JdbcPageRequest is optional ####
 | STATIC METHOD                                    | DESCRIPTION                                                                         |
