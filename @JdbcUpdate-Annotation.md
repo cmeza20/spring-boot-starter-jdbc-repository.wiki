@@ -40,7 +40,7 @@ public interface EmployeeUpdateRepository {
 | alias                 | String               | NOT      | "t"                      | Alias table                                                                           |
 | where                 | String               | NOT      | ""                       | Condition of query                                                                    |
 | keyColumnNames        | String[]             | NOT      | []                       | Name of keys that KeyHolder will return                                               |
-| loggeable             | Boolean              | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level |
+| loggable             | Boolean              | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level |
 | columnsNamingStrategy | NamingStrategy.class | NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration       |
 
 ###### _columnsNamingStrategy definition_ ######
