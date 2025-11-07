@@ -32,7 +32,7 @@ public interface EmployeePaginationRepository {
 | orderBy               | String[]                       | NOT      | []                       | Query ordering                                                                                                      |
 | groupBy               | String[]                       | NOT      | []                       | Query grouping                                                                                                      |                                                                                                    
 | mapper                | Class<? extends JdbcRowMapper> | NOT      | JdbcRowMapper.class      | Class that extends Jdbc RowMapper, the class can be a bean, otherwise it will be created by its default constructor |
-| loggeable             | Boolean                        | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level                               |
+| loggable             | Boolean                        | NOT      | FALSE                    | Print information about the method and its result to the console, at the method level                               |
 | columnsNamingStrategy | NamingStrategy.class           | NOT      | NoOpNamingStrategy.class | Strategy to convert parameter/column names, overwrites the global configuration                                     |
 
 #### Parameter type: JdbcPageRequest is optional ####
