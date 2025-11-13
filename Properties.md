@@ -19,7 +19,7 @@ spring:
 
 | ATTRIBUTE                                                  | TYPE    | DEFAULT VALUE      | DESCRIPTION                                                                           |
 |------------------------------------------------------------|---------|--------------------|---------------------------------------------------------------------------------------|
-| spring.jdbc.repository.sql-folder                          | String  | classpath:/jdbc/** | Folder where the files with reference to sql will be stored                           |
+| spring.jdbc.repository.sql-folder                          | String  | classpath:/jdbc/** | Folder where the files with reference to sql will be stored                           [Patterns Documentation](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/io/support/PathMatchingResourcePatternResolver.html)|
 | spring.jdbc.repository.loggeable                           | Boolean | FALSE              | Print information about the method and its result to the console, at the global level |
 | spring.jdbc.repository.only-declared-methods               | Boolean | FALSE              | If it is changed to "true" you will not get inherited methods                         |
 | spring.jdbc.repository.only-method-declared-annotations    | Boolean | FALSE              | If it is changed to "true" you will not get annotations inherited from the method     |
