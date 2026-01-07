@@ -39,6 +39,7 @@
 ### Mappers
 * [JdbcRowMapper](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/JdbcRowMapper)
 * [JdbcProjectionRowMapper](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/JdbcProjectionRowMapper)
+* [JdbcRecordRowMapper](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/JdbcRecordRowMapper)
 
 ***
 ### Advanced
