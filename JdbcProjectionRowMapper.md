@@ -9,8 +9,8 @@ public class TitleProjectionRowMapper extends JdbcProjectionRowMapper<TitleProje
     
     //Optional
     @Override
-    protected void mapPropertyDescriptor(ResultSet rs, PropertyDescriptor propertyDescriptor, ProjectionAttributes projectionAttributes, int rowNum) throws SQLException {
-        super.mapPropertyDescriptor(rs, propertyDescriptor, projectionAttributes, rowNum);
+    protected void mapPropertyDescriptor(ResultSet rs, PropertyDescriptor propertyDescriptor, Attributes attributes, int rowNum) throws SQLException {
+        super.mapPropertyDescriptor(rs, propertyDescriptor, attributes, rowNum);
     }
 
     //Optional
