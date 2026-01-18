@@ -28,6 +28,7 @@
 * [@JdbcRawCountQuery annotation](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/@JdbcRawCountQuery-annotation)
 * [@JdbcFromTable annotation](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/@JdbcFromTable-annotation)
 * [@JdbcJoinTable annotation](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/@JdbcJoinTable-annotation)
+* [@JdbcParamFilter annotation](https://github.com/cmeza20/spring-boot-starter-jdbc-repository/wiki/@JdbcParamFilter-annotation)
 
 ***
 
